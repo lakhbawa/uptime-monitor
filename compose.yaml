@@ -5,3 +5,9 @@
       context: .
       dockerfile: UptimeMonitor/Dockerfile
 
+  uptimemonitor.api:
+    image: uptimemonitor.api
+    build:
+      context: .
+      dockerfile: UptimeMonitor.API/Dockerfile
+
