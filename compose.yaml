@@ -1,0 +1,7 @@
+﻿services:
+  uptimemonitor:
+    image: uptimemonitor
+    build:
+      context: .
+      dockerfile: UptimeMonitor/Dockerfile
+
