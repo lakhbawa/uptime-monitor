@@ -1,0 +1,27 @@
+﻿services:
+#  uptimemonitor:
+#    image: uptimemonitor
+#    build:
+#      context: .
+#      dockerfile: UptimeMonitor/Dockerfile
+#
+#  uptimemonitor.api:
+#    image: uptimemonitor.api
+#    build:
+#      context: .
+#      dockerfile: UptimeMonitor.API/Dockerfile
+
+  uptimemonitor.transactional_db:
+    image: postgres:17
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: uptimemonitor
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    ports:
+      - "5432:5432"
+    volumes:
+      - uptimemonitor_db_data:/var/lib/postgresql/data
+
+volumes:
+  uptimemonitor_db_data:
