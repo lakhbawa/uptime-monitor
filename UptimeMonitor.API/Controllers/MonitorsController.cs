@@ -38,7 +38,8 @@ public class MonitorsController : Controller
         {
             Id = Guid.NewGuid(),
             Title = monitorRequest.Title,
-            User = user
+            User = user,
+            Target = monitorRequest.Target
         };
         _context.Monitors.Add(monitor);
 
