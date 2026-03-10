@@ -2,6 +2,7 @@ using Microsoft.AspNetCore.Http.HttpResults;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using UptimeMonitor.API.Data;
+using UptimeMonitor.API.Requests;
 using Models = UptimeMonitor.API.Models;
 
 namespace UptimeMonitor.API.Controllers;
@@ -19,15 +20,26 @@ public class MonitorsController : Controller
     [HttpGet]
     public async Task<ActionResult<IEnumerable<Models.Monitor>>> GetMonitors()
     {
-        var monitors = await _context.Monitors.ToListAsync();
+        var monitors = await _context.Monitors.Include(m => m.User).ToListAsync();
 
         return monitors;
     }
 
     [HttpPost]
-    public async Task<ActionResult<Models.Monitor>> CreateMonitor(Models.Monitor monitor)
+    public async Task<ActionResult<Models.Monitor>> CreateMonitor(CreateMonitorRequest monitorRequest)
     {
-        monitor.Id = Guid.NewGuid();
+        var user = await _context.Users.FindAsync(monitorRequest.UserId);
+        if (user == null)
+        {
+            return BadRequest();
+        }
+        
+        var monitor = new Models.Monitor()
+        {
+            Id = Guid.NewGuid(),
+            Title = monitorRequest.Title,
+            User = user
+        };
         _context.Monitors.Add(monitor);
 
         await _context.SaveChangesAsync();

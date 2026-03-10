@@ -10,4 +10,6 @@ public class AppDbContext : DbContext
         
     }
     public DbSet<Monitor.Monitor> Monitors { get; set; }
+    
+    public DbSet<Monitor.User> Users { get; set; }
 }
