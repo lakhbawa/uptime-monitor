@@ -24,4 +24,9 @@
       - uptimemonitor_db_data:/var/lib/postgresql/data
 
 volumes:
-  uptimemonitor_db_data:
+  uptimemonitor_db_data:  uptimemonitor.workers:
+    image: uptimemonitor.workers
+    build:
+      context: .
+      dockerfile: UptimeMonitor.Workers/Dockerfile
+

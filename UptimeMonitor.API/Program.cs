@@ -1,5 +1,5 @@
 using Microsoft.EntityFrameworkCore;
-using UptimeMonitor.API.Data;
+using UptimeMonitor.Infrastructure.Data;
 
 var builder = WebApplication.CreateBuilder(args);
 

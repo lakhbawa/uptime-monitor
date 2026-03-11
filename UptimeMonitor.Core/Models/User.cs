@@ -1,4 +1,4 @@
-namespace UptimeMonitor.API.Models;
+namespace UptimeMonitor.Core.Models;
 
 public class User
 {

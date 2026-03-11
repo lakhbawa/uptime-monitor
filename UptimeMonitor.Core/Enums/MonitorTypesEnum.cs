@@ -1,4 +1,4 @@
-namespace UptimeMonitor.API.Enums;
+namespace UptimeMonitor.Core.Enums;
 
 public enum MonitorTypesEnum
 {

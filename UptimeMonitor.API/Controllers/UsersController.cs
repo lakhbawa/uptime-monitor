@@ -1,8 +1,8 @@
 using Microsoft.AspNetCore.Http.HttpResults;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
-using UptimeMonitor.API.Data;
-using UptimeMonitor.API.Models;
+using UptimeMonitor.Infrastructure.Data;
+using UptimeMonitor.Core.Models;
 
 namespace UptimeMonitor.API.Controllers;
 

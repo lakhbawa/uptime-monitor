@@ -1,7 +1,7 @@
 using System.ComponentModel.DataAnnotations;
-using UptimeMonitor.API.Enums;
+using UptimeMonitor.Core.Enums;
 
-namespace UptimeMonitor.API.Models;
+namespace UptimeMonitor.Core.Models;
 
 public class Monitor
 {

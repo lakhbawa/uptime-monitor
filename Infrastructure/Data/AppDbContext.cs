@@ -1,7 +1,7 @@
 using Microsoft.EntityFrameworkCore;
-using Monitor = UptimeMonitor.API.Models;
+using Monitor = UptimeMonitor.Core.Models;
 
-namespace UptimeMonitor.API.Data;
+namespace UptimeMonitor.Infrastructure.Data;
 
 public class AppDbContext : DbContext
 {

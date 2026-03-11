@@ -5,15 +5,15 @@ using Microsoft.EntityFrameworkCore.Infrastructure;
 using Microsoft.EntityFrameworkCore.Migrations;
 using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 using Npgsql.EntityFrameworkCore.PostgreSQL.Metadata;
-using UptimeMonitor.API.Data;
+using UptimeMonitor.Infrastructure.Data;
 
 #nullable disable
 
-namespace UptimeMonitor.API.Migrations
+namespace Infrastructure.Migrations
 {
     [DbContext(typeof(AppDbContext))]
-    [Migration("20260310201440_UpdatedMonitorModelFields")]
-    partial class UpdatedMonitorModelFields
+    [Migration("20260311023811_InitCreate")]
+    partial class InitCreate
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -25,7 +25,7 @@ namespace UptimeMonitor.API.Migrations
 
             NpgsqlModelBuilderExtensions.UseIdentityByDefaultColumns(modelBuilder);
 
-            modelBuilder.Entity("UptimeMonitor.API.Models.Monitor", b =>
+            modelBuilder.Entity("UptimeMonitor.Core.Models.Monitor", b =>
                 {
                     b.Property<Guid>("Id")
                         .ValueGeneratedOnAdd()
@@ -72,7 +72,7 @@ namespace UptimeMonitor.API.Migrations
                     b.ToTable("Monitors");
                 });
 
-            modelBuilder.Entity("UptimeMonitor.API.Models.User", b =>
+            modelBuilder.Entity("UptimeMonitor.Core.Models.User", b =>
                 {
                     b.Property<Guid>("Id")
                         .ValueGeneratedOnAdd()
@@ -87,9 +87,9 @@ namespace UptimeMonitor.API.Migrations
                     b.ToTable("Users");
                 });
 
-            modelBuilder.Entity("UptimeMonitor.API.Models.Monitor", b =>
+            modelBuilder.Entity("UptimeMonitor.Core.Models.Monitor", b =>
                 {
-                    b.HasOne("UptimeMonitor.API.Models.User", "User")
+                    b.HasOne("UptimeMonitor.Core.Models.User", "User")
                         .WithMany()
                         .HasForeignKey("UserId")
                         .OnDelete(DeleteBehavior.Cascade)
